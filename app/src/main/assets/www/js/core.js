@@ -321,6 +321,7 @@ const App = {
   /* ---------- игровая сессия ---------- */
   startGame(def, mode, opts, seed, first) {
     this.destroySession();
+    this.closeSheet();
     if (seed == null) seed = (Math.random() * 2 ** 31) | 0;
     const key = def.id + ':' + mode + ':' + (mode === 'bt' ? BT.state.peer : '');
     if (!this.scores[key]) this.scores[key] = [0, 0];

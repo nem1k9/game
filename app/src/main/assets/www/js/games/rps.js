@@ -70,7 +70,7 @@
           if (picks[0] !== picks[1]) w = beats[picks[0]] === picks[1] ? 0 : 1;
           if (w != null) { wins[w]++; (w ? hand1 : hand0).classList.add('win'); ctx.sfx(!ctx.local && w !== ctx.me ? 'bad' : 'good'); ctx.vib(40); }
           else ctx.sfx('flip');
-          ctx.status(w == null ? 'Ничья в раунде' : ctx.who(w) + ' выигрывает раунд');
+          ctx.status(w == null ? 'Ничья в раунде' : (!ctx.local && w === ctx.me ? '<span class="c' + w + '">Вы выигрываете раунд</span>' : ctx.who(w) + ' выигрывает раунд'));
           roundEl.innerHTML = `Раунд ${round} · <b class="c0">${wins[0]}</b> : <b class="c1">${wins[1]}</b>`;
           if (wins[0] >= TARGET || wins[1] >= TARGET) { over = true; ctx.finish(wins[0] > wins[1] ? 0 : 1, `Раунды: <b class="c0">${wins[0]}</b> : <b class="c1">${wins[1]}</b>`); return; }
           setTimeout(() => {
