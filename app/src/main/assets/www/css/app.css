@@ -95,7 +95,12 @@ h1, h2, h3 { font-family: "Unbounded", "Onest", sans-serif; letter-spacing: -.02
 .brand-mark i { width: 22px; height: 22px; border-radius: 50%; display: block; border: var(--bw) solid var(--line); }
 .brand-mark i:first-child { background: var(--blue); }
 .brand-mark i:last-child { background: var(--red); margin-left: -7px; }
-.topbar-actions { display: flex; gap: 10px; }
+.topbar-actions { display: flex; gap: 12px; align-items: center; }
+.theme-switch { display: flex; border: var(--bw) solid var(--line); border-radius: 14px; overflow: hidden; background: var(--paper-2); box-shadow: 3px 3px 0 var(--shade); }
+.theme-switch button { width: 50px; height: 42px; display: grid; place-items: center; color: var(--muted); transition: background .15s, color .15s; }
+.theme-switch button + button { border-left: var(--bw) solid var(--line); }
+.theme-switch button.on { background: var(--ink); color: var(--paper); }
+.theme-switch svg { width: 21px; height: 21px; stroke: currentColor; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .icon-btn {
   width: 42px; height: 42px; border-radius: 13px;
   display: grid; place-items: center;

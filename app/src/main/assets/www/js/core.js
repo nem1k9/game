@@ -136,7 +136,11 @@ const App = {
   applyTheme() {
     document.documentElement.dataset.theme = this.settings.theme;
     BT.setBars(this.settings.theme === 'dark' ? '#1C1A16' : '#F4EDE1', this.settings.theme !== 'dark');
-    $('#btnTheme').innerHTML = this.settings.theme === 'dark' ? ICON.sun : ICON.moon;
+    $$('#themeSwitch button').forEach(b => {
+      const on = b.dataset.t === this.settings.theme;
+      b.innerHTML = b.dataset.t === 'dark' ? ICON.moon : ICON.sun;
+      b.classList.toggle('on', on); b.setAttribute('aria-pressed', on);
+    });
     const sb = $('#btnSound');
     sb.innerHTML = this.settings.sound ? ICON.sound : ICON.mute;
     sb.classList.toggle('off', !this.settings.sound);
@@ -145,7 +149,10 @@ const App = {
   vibrate(ms) { if (this.settings.vibro) BT.vibrate(ms); },
 
   bindUI() {
-    $('#btnTheme').onclick = () => { this.settings.theme = this.settings.theme === 'dark' ? 'light' : 'dark'; this.save(); this.applyTheme(); Sfx.play('tap'); };
+    $$('#themeSwitch button').forEach(b => b.onclick = () => {
+      if (this.settings.theme === b.dataset.t) return;
+      this.settings.theme = b.dataset.t; this.save(); this.applyTheme(); Sfx.play('tap'); this.vibrate(15);
+    });
     $('#btnSound').onclick = () => {
       const s = this.settings;
       s.sound = !s.sound; s.vibro = s.sound; this.save(); this.applyTheme();

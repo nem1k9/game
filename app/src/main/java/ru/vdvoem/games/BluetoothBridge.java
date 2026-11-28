@@ -439,6 +439,7 @@ public class BluetoothBridge {
                 w.setStatusBarColor(c);
                 w.setNavigationBarColor(c);
                 web.setBackgroundColor(c);
+                activity.setRootColor(c);
                 if (Build.VERSION.SDK_INT >= 30) {
                     android.view.WindowInsetsController ic = w.getInsetsController();
                     if (ic != null) {

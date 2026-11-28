@@ -5,14 +5,17 @@ import android.app.Activity;
 import android.content.Intent;
 import android.graphics.Color;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
+import android.view.WindowInsets;
 import android.view.WindowManager;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.widget.FrameLayout;
 
 import androidx.annotation.NonNull;
 import androidx.webkit.WebViewAssetLoader;
@@ -24,6 +27,7 @@ public class MainActivity extends Activity {
     static final int REQ_DISCOVERABLE = 43;
 
     private WebView web;
+    private FrameLayout root;
     private BluetoothBridge bt;
 
     @SuppressLint({"SetJavaScriptEnabled", "AddJavascriptInterface"})
@@ -35,7 +39,28 @@ public class MainActivity extends Activity {
         web = new WebView(this);
         web.setBackgroundColor(Color.parseColor("#F4EDE1"));
         web.setOverScrollMode(View.OVER_SCROLL_NEVER);
-        setContentView(web);
+
+        // Android 15+ рисует приложение под системными панелями — отступаем от них,
+        // иначе кнопки сверху попадают под строку состояния
+        root = new FrameLayout(this);
+        root.setBackgroundColor(Color.parseColor("#F4EDE1"));
+        root.addView(web, new FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
+        root.setOnApplyWindowInsetsListener((v, insets) -> {
+            int l, t, r, b;
+            if (Build.VERSION.SDK_INT >= 30) {
+                android.graphics.Insets bars = insets.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout());
+                android.graphics.Insets ime = insets.getInsets(WindowInsets.Type.ime());
+                l = bars.left; t = bars.top; r = bars.right; b = Math.max(bars.bottom, ime.bottom);
+                v.setPadding(l, t, r, b);
+                return WindowInsets.CONSUMED;
+            }
+            l = insets.getSystemWindowInsetLeft(); t = insets.getSystemWindowInsetTop();
+            r = insets.getSystemWindowInsetRight(); b = insets.getSystemWindowInsetBottom();
+            v.setPadding(l, t, r, b);
+            return insets.consumeSystemWindowInsets();
+        });
+        setContentView(root);
 
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
@@ -87,6 +112,11 @@ public class MainActivity extends Activity {
         super.onActivityResult(requestCode, resultCode, data);
         if (requestCode == REQ_ENABLE) bt.onEnableResult(resultCode == RESULT_OK);
         if (requestCode == REQ_DISCOVERABLE) bt.onDiscoverableResult(resultCode != RESULT_CANCELED);
+    }
+
+    /** Цвет фона под системными панелями (вызывается при смене темы). */
+    void setRootColor(int c) {
+        if (root != null) root.setBackgroundColor(c);
     }
 
     @Override
