@@ -1,0 +1,45 @@
+name: Build APK
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Build APK
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleDebug
+          mkdir -p out
+          cp app/build/outputs/apk/debug/app-debug.apk out/igry-vdvoem.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: igry-vdvoem-apk
+          path: out/igry-vdvoem.apk
+
+      - name: Publish release (latest)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest-${{ github.ref_name }}
+          name: Игры вдвоём — сборка ${{ github.ref_name }}
+          prerelease: true
+          make_latest: false
+          body: |
+            Скачайте igry-vdvoem.apk на телефон Android и установите (разрешите установку из неизвестных источников).
+            Сборка из коммита ${{ github.sha }}.
+          files: out/igry-vdvoem.apk
