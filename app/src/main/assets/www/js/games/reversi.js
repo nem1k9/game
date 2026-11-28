@@ -1,7 +1,7 @@
 Games.register({
   id: 'reversi',
-  title: 'Реверси',
-  desc: 'Зажмите фишки соперника с двух сторон и переверните',
+  title: 'Отелло',
+  desc: 'Зажми фишки соперника и переверни',
   modes: ['local', 'bt'],
   art: `<svg viewBox="0 0 120 90"><circle class="ft" cx="30" cy="24" r="15"/><circle cx="66" cy="24" r="14" fill="none" class="st" stroke-width="3.5"/>
     <circle cx="30" cy="64" r="14" fill="none" class="st" stroke-width="3.5"/><circle class="ft" cx="66" cy="64" r="15"/><circle class="ft" cx="102" cy="64" r="15"/>

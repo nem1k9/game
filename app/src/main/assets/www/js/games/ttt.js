@@ -1,17 +1,17 @@
 Games.register({
   id: 'ttt',
   title: 'Крестики-нолики',
-  desc: 'Классика 3×3 или большое поле 10×10 — пять в ряд',
+  desc: '3×3 или поле 10×10, четыре в ряд',
   wide: true,
   modes: ['local', 'bt'],
-  options: [{ key: 'size', label: 'Поле', choices: [{ v: '3', l: '3×3' }, { v: '10', l: '10×10 · 5 в ряд' }] }],
+  options: [{ key: 'size', label: 'Поле', choices: [{ v: '3', l: '3×3' }, { v: '10', l: '10×10 · 4 в ряд' }] }],
   art: `<svg viewBox="0 0 120 90"><g class="sm" stroke-width="3" fill="none">
     <path d="M45 8v74M75 8v74M15 33h90M15 58h90"/></g>
     <g stroke-width="5" fill="none"><path class="s0" d="M22 13l12 12M34 13L22 25"/><circle class="s1" cx="90" cy="20" r="7"/>
     <circle class="s1" cx="60" cy="45" r="7"/><path class="s0" d="M22 63l12 12M34 63L22 75"/><path class="s0" d="M84 63l12 12M96 63L84 75"/></g></svg>`,
-  rules: '<p>Игроки по очереди ставят <b>крестик</b> и <b>нолик</b>. На поле 3×3 побеждает тот, кто первым выстроит <b>три в ряд</b> по горизонтали, вертикали или диагонали.</p><p>На поле 10×10 нужно собрать <b>пять в ряд</b>.</p>',
+  rules: '<p>Игроки по очереди ставят <b>крестик</b> и <b>нолик</b>. На поле 3×3 побеждает тот, кто первым выстроит <b>три в ряд</b> по горизонтали, вертикали или диагонали.</p><p>На поле 10×10 нужно собрать <b>четыре в ряд</b>.</p>',
   start(ctx) {
-    const N = +ctx.opts.size || 3, K = N === 3 ? 3 : 5;
+    const N = +ctx.opts.size || 3, K = N === 3 ? 3 : 4;
     const b = new Array(N * N).fill(-1);
     let turn = ctx.first, over = false, last = -1, moves = 0;
     const mark = p => p === 0

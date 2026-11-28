@@ -23,8 +23,8 @@
 
   Games.register({
     id: 'words',
-    title: 'Словодел',
-    desc: 'Составляйте слова из фишек на поле 15×15',
+    title: 'Эрудит',
+    desc: 'Слова из фишек на поле 15×15',
     modes: ['local', 'bt'],
     art: `<svg viewBox="0 0 132 90"><g stroke-width="3.5" fill="none">
       <rect class="s0" x="6" y="26" width="26" height="28" rx="4"/><rect class="s0" x="37" y="26" width="26" height="28" rx="4"/>

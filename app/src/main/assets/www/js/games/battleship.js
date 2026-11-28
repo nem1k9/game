@@ -37,7 +37,7 @@
   Games.register({
     id: 'sea',
     title: 'Морской бой',
-    desc: 'Каждый прячет свой флот. Найдите корабли соперника первым',
+    desc: 'Каждый прячет свой флот',
     modes: ['bt'],
     art: `<svg viewBox="0 0 130 90"><g fill="none" stroke-width="2.5" class="sm">
       <rect x="10" y="6" width="110" height="78" rx="3"/><path d="M32 6v78M54 6v78M76 6v78M98 6v78M10 32h110M10 58h110"/></g>

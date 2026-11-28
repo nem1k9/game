@@ -18,7 +18,7 @@
   Games.register({
     id: 'hangman',
     title: 'Виселица',
-    desc: 'Один загадывает слово, другой угадывает по буквам',
+    desc: 'Один загадывает, другой угадывает',
     modes: ['local', 'bt'],
     art: `<svg viewBox="0 0 120 90"><g fill="none" stroke-width="3.5"><path class="sm" d="M14 84h34M24 84V8h34v10"/>
       <circle class="s1" cx="58" cy="26" r="8"/><path class="s1" d="M58 34v20M58 40l-9 8M58 40l9 8M58 54l-8 12M58 54l8 12"/>
