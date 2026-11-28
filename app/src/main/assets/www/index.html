@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<title>Игры вдвоём</title>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ===== Главный экран ===== -->
+  <section class="screen active" id="home">
+    <div class="home-wrap">
+      <div class="topbar">
+        <div class="brand-mark" aria-hidden="true"><i></i><i></i></div>
+        <div class="topbar-actions">
+          <button class="icon-btn" id="btnSound" aria-label="Звук"></button>
+          <button class="icon-btn" id="btnTheme" aria-label="Тема"></button>
+        </div>
+      </div>
+
+      <header class="hero">
+        <h1>Игры<br><span class="accent">вдвоём<svg class="scribble" viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true"><path d="M3 12 C 60 4, 120 16, 180 8 S 270 6, 297 10"/></svg></span></h1>
+        <p class="lead">Без интернета. На&nbsp;одном телефоне или на&nbsp;двух&nbsp;— по&nbsp;Bluetooth.</p>
+      </header>
+
+      <button class="link-card" id="linkCard">
+        <span class="link-ico" id="linkIco"></span>
+        <span class="link-text">
+          <b id="linkTitle">Подключить второй телефон</b>
+          <small id="linkSub">Нажмите, чтобы соединиться по Bluetooth</small>
+        </span>
+        <span class="link-go" aria-hidden="true">→</span>
+      </button>
+
+      <div class="section-head">
+        <h2>Игры</h2>
+        <div class="filters" id="filters">
+          <button class="chip on" data-f="all">Все</button>
+          <button class="chip" data-f="bt">На двух</button>
+          <button class="chip" data-f="local">На одном</button>
+        </div>
+      </div>
+      <div class="games" id="games"></div>
+
+      <p class="foot">Сделано для двоих · работает офлайн</p>
+    </div>
+  </section>
+
+  <!-- ===== Подключение ===== -->
+  <section class="screen" id="connect">
+    <div class="bar">
+      <button class="icon-btn back" data-back aria-label="Назад"></button>
+      <div class="bar-title">Bluetooth</div>
+      <span></span>
+    </div>
+    <div class="connect-wrap">
+      <div class="radar" id="radar"><span></span><span></span><span></span><i id="radarIco"></i></div>
+      <h3 id="cTitle">Соедините два телефона</h3>
+      <p class="muted center" id="cText">На одном нажмите «Создать игру», на другом — «Найти телефон».</p>
+
+      <div class="connect-actions" id="cActions">
+        <button class="btn primary big" id="btnHost"><span class="bi">◎</span> Создать игру</button>
+        <button class="btn big" id="btnScan"><span class="bi">⌕</span> Найти телефон</button>
+      </div>
+      <button class="btn ghost" id="btnCancel" hidden>Отмена</button>
+
+      <div class="dev-block" id="devBlock" hidden>
+        <div class="dev-head"><span>Найденные устройства</span><span class="spinner" id="scanSpin"></span></div>
+        <div class="dev-list" id="devFound"></div>
+        <div class="dev-head"><span>Сопряжённые ранее</span></div>
+        <div class="dev-list" id="devPaired"></div>
+      </div>
+
+      <div class="connected-box" id="connectedBox" hidden>
+        <div class="ok-badge">✓</div>
+        <b id="peerName">Телефон</b>
+        <p class="muted center">Выберите игру — она откроется на обоих телефонах.</p>
+        <button class="btn primary big" data-back>К играм</button>
+        <button class="btn ghost" id="btnDisconnect">Отключиться</button>
+      </div>
+
+      <details class="help">
+        <summary>Не получается подключиться?</summary>
+        <ol>
+          <li>Включите Bluetooth на обоих телефонах и разрешите приложению доступ к «Устройствам поблизости».</li>
+          <li>На Android 10–11 для поиска нужно включить геолокацию.</li>
+          <li>Если телефон не находится — сначала сопрягите телефоны в настройках Bluetooth, затем выберите его в списке «Сопряжённые».</li>
+        </ol>
+        <button class="btn small" id="btnBtSettings">Открыть настройки Bluetooth</button>
+      </details>
+    </div>
+  </section>
+
+  <!-- ===== Игра ===== -->
+  <section class="screen" id="game">
+    <div class="bar">
+      <button class="icon-btn back" data-back aria-label="Назад"></button>
+      <div class="bar-title" id="gTitle">Игра</div>
+      <button class="icon-btn" id="btnRules" aria-label="Правила">?</button>
+    </div>
+    <div class="players" id="players">
+      <div class="pl" data-p="0"><span class="pl-dot"></span><span class="pl-name"></span><b class="pl-score">0</b></div>
+      <div class="pl-mode" id="plMode"></div>
+      <div class="pl" data-p="1"><b class="pl-score">0</b><span class="pl-name"></span><span class="pl-dot"></span></div>
+    </div>
+    <div class="status" id="status"></div>
+    <div class="g-body" id="gBody"></div>
+  </section>
+</div>
+
+<!-- нижняя панель / диалог -->
+<div class="sheet-backdrop" id="sheetBg"></div>
+<div class="sheet" id="sheet"></div>
+<div class="toast" id="toast"></div>
+
+<script src="js/bt.js"></script>
+<script src="js/core.js"></script>
+<script src="js/games/ttt.js"></script>
+<script src="js/games/hangman.js"></script>
+<script src="js/games/words.js"></script>
+<script src="js/games/battleship.js"></script>
+<script src="js/games/reversi.js"></script>
+<script src="js/games/checkers.js"></script>
+<script src="js/games/connect4.js"></script>
+<script src="js/games/dots.js"></script>
+<script src="js/games/rps.js"></script>
+<script src="js/games/reaction.js"></script>
+<script>App.init();</script>
+</body>
+</html>
