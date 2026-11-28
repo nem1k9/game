@@ -10,7 +10,7 @@ function h(tag, attrs, ...kids) {
     else if (k === 'html') el.innerHTML = v;
     else if (k === 'text') el.textContent = v;
     else if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
-    else if (k === 'style' && typeof v === 'object') Object.assign(el.style, v);
+    else if (k === 'style' && typeof v === 'object') { for (const sk in v) { if (sk.startsWith('--')) el.style.setProperty(sk, v[sk]); else el.style[sk] = v[sk]; } }
     else el.setAttribute(k, v === true ? '' : v);
   }
   for (const kid of kids.flat()) if (kid != null && kid !== false) el.append(kid.nodeType ? kid : document.createTextNode(kid));
@@ -74,6 +74,32 @@ const Sfx = (() => {
   };
 })();
 
+/* ===== Цвета игр ===== */
+const PALETTE = {
+  ttt: ['#a68bff', '#5b3df5'], hangman: ['#ff9aa8', '#e0436b'], words: ['#ffc65c', '#e5701f'],
+  sea: ['#55d8ff', '#2c5ff0'], reversi: ['#44e8b4', '#0b9a7a'], checkers: ['#ff7fd0', '#8a3cf0'],
+  c4: ['#a6e35f', '#2b9a4c'], dots: ['#7ee8fa', '#6a5cf0'], rps: ['#ff8a72', '#d2334c'], reaction: ['#ffbb55', '#ef5b25']
+};
+const DEFAULT_TINT = ['#8b6dff', '#ff4f9a'];
+function tint(c) { const r = document.documentElement.style; r.setProperty('--g1', c[0]); r.setProperty('--g2', c[1]); }
+const pal = id => PALETTE[id] || ['#9b7bff', '#5b3df5'];
+
+/* ===== Конфетти ===== */
+function confetti() {
+  const box = h('div', { class: 'confetti' });
+  const colors = ['#4f9dff', '#ff5c8a', '#ffcf4a', '#2ee6a6', '#b38bff', '#ffffff'];
+  for (let i = 0; i < 70; i++) {
+    box.append(h('i', { style: {
+      left: Math.random() * 100 + '%', background: colors[i % colors.length],
+      animationDuration: (1.8 + Math.random() * 1.8) + 's', animationDelay: (Math.random() * .4) + 's',
+      '--dx': (Math.random() * 160 - 80) + 'px', '--rot': (Math.random() * 900 - 450) + 'deg',
+      width: (6 + Math.random() * 6) + 'px', height: (10 + Math.random() * 8) + 'px', borderRadius: Math.random() < .3 ? '50%' : '2px'
+    } }));
+  }
+  document.body.append(box);
+  setTimeout(() => box.parentNode && box.parentNode.removeChild(box), 4200);
+}
+
 /* ===== Реестр игр ===== */
 const Games = {
   list: [],
@@ -93,6 +119,8 @@ const App = {
   init() {
     try { Object.assign(this.settings, JSON.parse(localStorage.getItem('vdvoem.settings') || '{}')); } catch (e) { }
     this.applyTheme();
+    tint(DEFAULT_TINT);
+    $('#gameCount').textContent = Games.list.length;
     this.renderHome();
     this.bindUI();
     this.bindBT();
@@ -106,6 +134,7 @@ const App = {
 
   applyTheme() {
     document.documentElement.dataset.theme = this.settings.theme;
+    BT.setBars(this.settings.theme === 'dark' ? '#08061A' : '#F3F0FF', this.settings.theme !== 'dark');
     $('#btnTheme').innerHTML = this.settings.theme === 'dark' ? ICON.sun : ICON.moon;
     const sb = $('#btnSound');
     sb.innerHTML = this.settings.sound ? ICON.sound : ICON.mute;
@@ -165,7 +194,8 @@ const App = {
       if (this.filter === 'local' && !hasLocal) return;
       const tags = [];
       tags.push(h('span', { class: 'tag' + (hasBT ? '' : ' solo'), text: hasLocal && hasBT ? '1–2 телефона' : hasBT ? '2 телефона' : '1 телефон' }));
-      const card = h('button', { class: 'card' + (g.wide ? ' wide' : ''), style: { animationDelay: (i++ * 40) + 'ms' }, onclick: () => { Sfx.play('tap'); this.openMode(g); } },
+      const [c1, c2] = pal(g.id);
+      const card = h('button', { class: 'card' + (g.wide ? ' wide' : ''), style: { animationDelay: (i++ * 45) + 'ms', '--c1': c1, '--c2': c2 }, onclick: () => { Sfx.play('tap'); this.openMode(g); } },
         h('div', { class: 'art', html: g.art }),
         h('div', { class: 'info' },
           h('h3', { text: g.title }),
@@ -213,9 +243,11 @@ const App = {
         else { this.pendingGame = { def, opts }; this.openConnect(); }
       }
     }, h('span', { class: 'mi', html: ICON.phones }), h('span', {}, h('b', { text: connected ? 'Играть с ' + BT.state.peer : 'На двух телефонах' }), h('small', { text: connected ? 'Откроется на обоих телефонах' : 'Соединиться по Bluetooth' }))));
+    const [c1, c2] = pal(def.id);
     this.openSheet([
-      h('h3', { text: def.title }),
-      h('p', { class: 'sub', text: def.desc }),
+      h('div', { class: 'sheet-hero', style: { '--c1': c1, '--c2': c2 } },
+        h('div', { class: 'art', html: def.art }),
+        h('div', {}, h('h3', { text: def.title }), h('p', { text: def.desc }))),
       optEls,
       h('div', { class: 'mode-btns' }, btns)
     ]);
@@ -230,6 +262,9 @@ const App = {
     [content].flat(3).forEach(c => c && s.append(c));
     s.scrollTop = 0;
     s.classList.add('on'); $('#sheetBg').classList.add('on');
+    const hero = s.querySelector('.sheet-hero');
+    if (hero) { s.style.setProperty('--c1', hero.style.getPropertyValue('--c1')); s.style.setProperty('--c2', hero.style.getPropertyValue('--c2')); }
+    else { s.style.removeProperty('--c1'); s.style.removeProperty('--c2'); }
     this._sheetLocked = !!locked;
   },
   closeSheet() {
@@ -339,6 +374,7 @@ const App = {
     const s = { def, mode, opts, seed, first, me, names, key, finished: false };
     this.session = s;
 
+    tint(pal(def.id));
     $('#gTitle').textContent = def.title;
     const body = $('#gBody');
     body.innerHTML = ''; body.scrollTop = 0;
@@ -408,8 +444,9 @@ const App = {
     else if (s.mode === 'bt') {
       const mine = winner === s.me;
       ico = mine ? '🏆' : '😔'; title = mine ? 'Победа!' : 'Поражение';
+      if (mine) confetti();
       Sfx.play(mine ? 'win' : 'lose'); this.vibrate(mine ? 120 : 300);
-    } else { ico = '🏆'; title = 'Победа: ' + s.names[winner]; Sfx.play('win'); this.vibrate(120); }
+    } else { ico = '🏆'; title = 'Победа: ' + s.names[winner]; Sfx.play('win'); this.vibrate(120); confetti(); }
     this.setStatus(winner == null ? 'Ничья' : (s.mode === 'bt' ? title : s.ctx.who(winner) + ' побеждает!'));
     const sc = this.scores[s.key];
     setTimeout(() => {
@@ -450,6 +487,7 @@ const App = {
     if (s && s.mode === 'bt' && notify && BT.state.connected) BT.send({ t: 'leave' });
     this.destroySession();
     this.closeSheet();
+    tint(DEFAULT_TINT);
     this.show('home');
     this.updateLink();
   }

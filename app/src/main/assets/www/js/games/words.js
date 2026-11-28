@@ -30,7 +30,7 @@
       <rect class="s0" x="6" y="26" width="26" height="28" rx="4"/><rect class="s0" x="37" y="26" width="26" height="28" rx="4"/>
       <rect class="s0" x="68" y="26" width="26" height="28" rx="4"/><rect class="s1" x="99" y="26" width="26" height="28" rx="4"/>
       <path class="s0" d="M8 70h116"/></g>
-      <g font-size="16" text-anchor="middle"><text x="19" y="46" class="f0">С</text><text x="50" y="46" class="f0">Л</text><text x="81" y="46" class="f0">О</text><text x="112" y="46" class="f1">В</text></g></svg>`,
+      <g font-size="16" text-anchor="middle"><text x="19" y="46" class="fc">С</text><text x="50" y="46" class="fc">Л</text><text x="81" y="46" class="fc">О</text><text x="112" y="46" class="f1">В</text></g></svg>`,
     rules: `<p>У каждого <b>7 фишек</b> с буквами. В свой ход выкладывайте слово в одну линию — по горизонтали или вертикали. Первое слово должно проходить через <b>★ центр</b>, остальные — примыкать к уже стоящим буквам.</p>
       <p>Нажмите фишку внизу, затем клетку на поле. Нажмите выложенную фишку, чтобы вернуть её.</p>
       <p>Цветные клетки: <b>2×Б / 3×Б</b> — удваивают/утраивают букву, <b>2×С / 3×С</b> — всё слово. За все 7 фишек за ход — <b>+15</b>.</p>

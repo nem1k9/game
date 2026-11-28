@@ -428,6 +428,33 @@ public class BluetoothBridge {
         } catch (Exception ignored) { }
     }
 
+    /** Цвет системных панелей под тему приложения. */
+    @JavascriptInterface
+    @SuppressWarnings("deprecation")
+    public void setSystemBars(final String color, final boolean light) {
+        main.post(() -> {
+            try {
+                android.view.Window w = activity.getWindow();
+                int c = android.graphics.Color.parseColor(color);
+                w.setStatusBarColor(c);
+                w.setNavigationBarColor(c);
+                web.setBackgroundColor(c);
+                if (Build.VERSION.SDK_INT >= 30) {
+                    android.view.WindowInsetsController ic = w.getInsetsController();
+                    if (ic != null) {
+                        int mask = android.view.WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
+                                | android.view.WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
+                        ic.setSystemBarsAppearance(light ? mask : 0, mask);
+                    }
+                } else {
+                    int f = w.getDecorView().getSystemUiVisibility();
+                    int flags = android.view.View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | android.view.View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
+                    w.getDecorView().setSystemUiVisibility(light ? (f | flags) : (f & ~flags));
+                }
+            } catch (Exception ignored) { }
+        });
+    }
+
     @JavascriptInterface
     public void openBluetoothSettings() {
         main.post(() -> {

@@ -5,16 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
 <title>Игры вдвоём</title>
+<link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/app.css">
 </head>
 <body>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="grain" aria-hidden="true"></div>
 <div id="app">
 
   <!-- ===== Главный экран ===== -->
   <section class="screen active" id="home">
     <div class="home-wrap">
       <div class="topbar">
-        <div class="brand-mark" aria-hidden="true"><i></i><i></i></div>
+        <div class="brand-mark"><span style="display:flex"><i></i><i></i></span></div>
         <div class="topbar-actions">
           <button class="icon-btn" id="btnSound" aria-label="Звук"></button>
           <button class="icon-btn" id="btnTheme" aria-label="Тема"></button>
@@ -22,7 +25,8 @@
       </div>
 
       <header class="hero">
-        <h1>Игры<br><span class="accent">вдвоём<svg class="scribble" viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true"><path d="M3 12 C 60 4, 120 16, 180 8 S 270 6, 297 10"/></svg></span></h1>
+        <div class="eyebrow"><span class="live-dot"></span>Офлайн · Bluetooth · <span id="gameCount">10</span> игр</div>
+        <h1>Игры<br><span class="grad">вдвоём</span></h1>
         <p class="lead">Без интернета. На&nbsp;одном телефоне или на&nbsp;двух&nbsp;— по&nbsp;Bluetooth.</p>
       </header>
 
@@ -32,7 +36,7 @@
           <b id="linkTitle">Подключить второй телефон</b>
           <small id="linkSub">Нажмите, чтобы соединиться по Bluetooth</small>
         </span>
-        <span class="link-go" aria-hidden="true">→</span>
+        <span class="link-go" aria-hidden="true">›</span>
       </button>
 
       <div class="section-head">

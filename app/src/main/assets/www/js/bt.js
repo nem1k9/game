@@ -107,6 +107,7 @@ window.BT = (function () {
     send(obj) { return impl.send(JSON.stringify(obj)); },
     disconnect() { impl.disconnect(); },
     vibrate(ms) { impl.vibrate(ms | 0); },
-    openSettings() { impl.openBluetoothSettings(); }
+    openSettings() { impl.openBluetoothSettings(); },
+    setBars(color, light) { if (native && native.setSystemBars) try { native.setSystemBars(color, light); } catch (e) { } }
   };
 })();
