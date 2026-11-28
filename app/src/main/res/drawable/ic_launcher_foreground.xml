@@ -3,10 +3,10 @@
     android:width="108dp" android:height="108dp"
     android:viewportWidth="108" android:viewportHeight="108">
     <!-- два кружка-игрока и молния связи -->
-    <path android:fillColor="#7B8CFF"
+    <path android:fillColor="#3554D1"
         android:pathData="M40,54m-13,0a13,13 0,1 1,26 0a13,13 0,1 1,-26 0" />
-    <path android:fillColor="#FF6B5A"
+    <path android:fillColor="#DC4C35"
         android:pathData="M68,54m-13,0a13,13 0,1 1,26 0a13,13 0,1 1,-26 0" />
-    <path android:fillColor="#FFFFFF"
+    <path android:fillColor="#1E1B17"
         android:pathData="M56,40 L47,56 L54,56 L51,68 L61,51 L54,51 Z" />
 </vector>

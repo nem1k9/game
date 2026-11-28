@@ -76,18 +76,17 @@ const Sfx = (() => {
 
 /* ===== Цвета игр ===== */
 const PALETTE = {
-  ttt: ['#a68bff', '#5b3df5'], hangman: ['#ff9aa8', '#e0436b'], words: ['#ffc65c', '#e5701f'],
-  sea: ['#55d8ff', '#2c5ff0'], reversi: ['#44e8b4', '#0b9a7a'], checkers: ['#ff7fd0', '#8a3cf0'],
-  c4: ['#a6e35f', '#2b9a4c'], dots: ['#7ee8fa', '#6a5cf0'], rps: ['#ff8a72', '#d2334c'], reaction: ['#ffbb55', '#ef5b25']
+  ttt: 'blue', hangman: 'red', words: 'yellow', sea: 'blue', reversi: 'green',
+  checkers: 'red', c4: 'yellow', dots: 'violet', rps: 'green', reaction: 'violet'
 };
-const DEFAULT_TINT = ['#8b6dff', '#ff4f9a'];
+const DEFAULT_TINT = ['var(--blue)', 'var(--blue)'];
 function tint(c) { const r = document.documentElement.style; r.setProperty('--g1', c[0]); r.setProperty('--g2', c[1]); }
-const pal = id => PALETTE[id] || ['#9b7bff', '#5b3df5'];
+const pal = id => { const v = 'var(--' + (PALETTE[id] || 'blue') + ')'; return [v, v]; };
 
 /* ===== Конфетти ===== */
 function confetti() {
   const box = h('div', { class: 'confetti' });
-  const colors = ['#4f9dff', '#ff5c8a', '#ffcf4a', '#2ee6a6', '#b38bff', '#ffffff'];
+  const colors = ['var(--blue)', 'var(--red)', 'var(--yellow)', 'var(--green)', 'var(--violet)', 'var(--paper-2)'];
   for (let i = 0; i < 70; i++) {
     box.append(h('i', { style: {
       left: Math.random() * 100 + '%', background: colors[i % colors.length],
@@ -109,7 +108,7 @@ const Games = {
 
 /* ===== Приложение ===== */
 const App = {
-  settings: { sound: true, vibro: true, theme: 'dark' },
+  settings: { sound: true, vibro: true, theme: 'light' },
   screen: 'home',
   session: null,
   scores: {},
@@ -118,6 +117,8 @@ const App = {
 
   init() {
     try { Object.assign(this.settings, JSON.parse(localStorage.getItem('vdvoem.settings') || '{}')); } catch (e) { }
+    // новый дизайн рассчитан на «бумажную» светлую тему — один раз переключаем на неё
+    if (this.settings.design !== 3) { this.settings.design = 3; this.settings.theme = 'light'; this.save(); }
     this.applyTheme();
     tint(DEFAULT_TINT);
     $('#gameCount').textContent = Games.list.length;
@@ -134,7 +135,7 @@ const App = {
 
   applyTheme() {
     document.documentElement.dataset.theme = this.settings.theme;
-    BT.setBars(this.settings.theme === 'dark' ? '#08061A' : '#F3F0FF', this.settings.theme !== 'dark');
+    BT.setBars(this.settings.theme === 'dark' ? '#1C1A16' : '#F4EDE1', this.settings.theme !== 'dark');
     $('#btnTheme').innerHTML = this.settings.theme === 'dark' ? ICON.sun : ICON.moon;
     const sb = $('#btnSound');
     sb.innerHTML = this.settings.sound ? ICON.sound : ICON.mute;

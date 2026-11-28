@@ -33,7 +33,7 @@ public class MainActivity extends Activity {
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
 
         web = new WebView(this);
-        web.setBackgroundColor(Color.parseColor("#08061A"));
+        web.setBackgroundColor(Color.parseColor("#F4EDE1"));
         web.setOverScrollMode(View.OVER_SCROLL_NEVER);
         setContentView(web);
 

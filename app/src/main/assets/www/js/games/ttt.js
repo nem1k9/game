@@ -20,7 +20,7 @@ Games.register({
     // игрок 0 — крестики, игрок 1 — нолики
     const board = h('div', { class: 'board ttt' + (N > 3 ? ' big' : ''), style: { gridTemplateColumns: `repeat(${N}, 1fr)`, maxWidth: N > 3 ? '560px' : '400px' } });
     const cells = b.map((_, i) => {
-      const c = h('button', { class: 'cell', onclick: () => tap(i) });
+      const c = h('button', { class: 'cell' + (i % N === N - 1 ? ' r-end' : '') + (i >= N * (N - 1) ? ' b-end' : ''), onclick: () => tap(i) });
       board.append(c); return c;
     });
     ctx.root.append(board);
