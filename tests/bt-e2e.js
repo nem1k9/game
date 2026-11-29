@@ -82,6 +82,7 @@ class Radio {
   constructor() { this.phones = {}; this.link = null; this.stats = { lines: 0, bytes: 0 }; }
   async addPhone(browser, base, id, name, address) {
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    ctx.setDefaultTimeout(5000);
     const page = await ctx.newPage();
     const ph = { id, name, address, page, ctx, errors: [], hosting: false, buf: '', lastAt: 0 };
     page.on('pageerror', e => ph.errors.push(e.message));
