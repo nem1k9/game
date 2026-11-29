@@ -388,11 +388,13 @@ const revCsv = s => s.split(',').reverse().join(',');
       const hidden = await ev(B, () => document.querySelectorAll('.rps-hand')[0].textContent);
       check(hidden !== '✊' && hidden !== '✌️' && hidden !== '✋', 'B видит выбор A до своего хода');
       await B.page.locator('.rps-pick').nth(Math.floor(rnd() * 3)).click();
-      await sleep(1200);
+      // ждём конца анимации «раз-два-три» на обоих (у дальнего телефона она начинается позже)
+      const revealed = () => !document.querySelector('.rps-hand.shake') && [...document.querySelectorAll('.rps-hand')].every(h => /✊|✌️|✋/.test(h.textContent)) && !!document.querySelector('.rps-pick:disabled');
+      for (const p of [A, B]) await waitFor(p.page, revealed, null, 4000, `${p.id}: раскрытие`);
       const ha = await ev(A, () => [...document.querySelectorAll('.rps-hand')].map(h => h.textContent).join(''));
       const hb = await ev(B, () => [...document.querySelectorAll('.rps-hand')].map(h => h.textContent).join(''));
       check(ha === hb, `разные руки после раскрытия: ${ha} / ${hb}`);
-      await sleep(1900);
+      await sleep(1900 + LAT_MAX);
     }
     await expectResult(A, B, 'кнб');
   });
@@ -409,8 +411,9 @@ const revCsv = s => s.split(',').reverse().join(',');
       const act = await activePhone(A, B); if (!act) break;
       const free = await ev(act, () => [...document.querySelectorAll('.sea.target .cell')].map((c, i) => /hit|miss|sunk/.test(c.className) ? -1 : i).filter(i => i >= 0));
       const before = await ev(act, () => document.querySelectorAll('.sea.target .cell.hit, .sea.target .cell.sunk').length);
+      const marks = await ev(act, () => document.querySelectorAll('.sea.target .cell:is(.hit,.sunk,.miss)').length);
       await act.page.locator('.sea.target .cell').nth(pick(free)).click();
-      await waitFor(act.page, n => document.querySelectorAll('.sea.target .cell:is(.hit,.sunk,.miss)').length > n, before, 3000, 'ответ на выстрел').catch(() => { });
+      await waitFor(act.page, n => !document.querySelector('.sea.target') || document.querySelectorAll('.sea.target .cell:is(.hit,.sunk,.miss)').length > n, marks, 3000, 'ответ на выстрел');
       await sleep(30);
       const other = act === A ? B : A;
       const t =await ev(act, () => document.querySelector('.sea.target') ? [...document.querySelectorAll('.sea.target .cell')].map(c => c.classList.contains('sunk') ? 'S' : c.classList.contains('hit') ? 'H' : c.classList.contains('miss') ? 'm' : '.').join('') : null);
