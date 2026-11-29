@@ -135,7 +135,7 @@ const App = {
 
   applyTheme() {
     document.documentElement.dataset.theme = this.settings.theme;
-    BT.setBars(this.settings.theme === 'dark' ? '#1C1A16' : '#F4EDE1', this.settings.theme !== 'dark');
+    BT.setBars(this.settings.theme === 'dark' ? '#13120F' : '#F4EDE1', this.settings.theme !== 'dark');
     $$('#themeSwitch button').forEach(b => {
       const on = b.dataset.t === this.settings.theme;
       b.innerHTML = b.dataset.t === 'dark' ? ICON.moon : ICON.sun;

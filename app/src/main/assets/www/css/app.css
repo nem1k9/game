@@ -38,21 +38,28 @@
   color-scheme: light;
 }
 html[data-theme="dark"] {
-  --paper: #1c1a16;
-  --paper-2: #26231e;
-  --paper-3: #312d26;
-  --ink: #f2eadb;
-  --line: #e9dfcc;
-  --shade: #000000;
-  --muted: #a69c8b;
-  --blue: #6f87f0;
-  --red: #f0705a;
-  --yellow: #f2b73a;
-  --green: #4cb486;
-  --violet: #9a83ea;
-  --tile: #f2e2bb;
-  --board-line: rgba(242, 234, 219, .18);
+  --paper: #13120f;
+  --paper-2: #1e1c18;
+  --paper-3: #2a2721;
+  --ink: #f4ecdd;
+  --line: #e8dec9;
+  --shade: #4a4337;     /* светлая «ступенька» вместо чёрной тени — её видно на тёмном */
+  --muted: #a99f8d;
+  --blue: #7d93ff;
+  --red: #ff7a62;
+  --yellow: #ffc247;
+  --green: #5cc995;
+  --violet: #b199ff;
+  --tile: #f4e4bd;
+  --board-line: rgba(244, 236, 221, .14);
+  --p0-soft: color-mix(in srgb, var(--blue) 22%, var(--paper-2));
+  --p1-soft: color-mix(in srgb, var(--red) 22%, var(--paper-2));
   color-scheme: dark;
+}
+html[data-theme="dark"] body {
+  background-color: var(--paper);
+  background-image: radial-gradient(rgba(244, 236, 221, .07) 1.2px, transparent 1.4px);
+  background-size: 22px 22px;
 }
 
 /* ============ База ============ */
@@ -516,6 +523,64 @@ html[data-theme="dark"] .checkers .cell.dark { background: #4a4236; }
 .confetti { position: fixed; inset: 0; pointer-events: none; z-index: 55; overflow: hidden; }
 .confetti i { position: absolute; top: -20px; width: 9px; height: 14px; border: 1.5px solid var(--line); animation: fall linear forwards; }
 @keyframes fall { to { transform: translate(var(--dx), 110vh) rotate(var(--rot)); } }
+
+/* ============ Тёмная тема: «ночная настолка» ============ */
+html[data-theme="dark"] .bar { background: var(--paper); }
+/* карточка: тёмная основа + крышка с рисунком в чистом цвете игры */
+html[data-theme="dark"] .card { background: var(--paper-2); }
+html[data-theme="dark"] .card .art { background: var(--c1); border-bottom: var(--bw) solid var(--line); }
+html[data-theme="dark"] .card.wide .art { border-bottom: 0; border-left: var(--bw) solid var(--line); }
+html[data-theme="dark"] .sheet-hero { background: var(--paper-2); padding: 0; overflow: hidden; gap: 0; }
+html[data-theme="dark"] .sheet-hero .art { width: 120px; height: auto; align-self: stretch; padding: 12px; background: var(--c1); border-right: var(--bw) solid var(--line); display: grid; place-items: center; }
+html[data-theme="dark"] .sheet-hero > div:last-child { padding: 14px; }
+/* рисунки на цветной крышке — тёмные чернила + кремовый акцент */
+html[data-theme="dark"] .card .art, html[data-theme="dark"] .sheet-hero .art { --surface-2: var(--c1); }
+html[data-theme="dark"] .card .art .s0, html[data-theme="dark"] .card .art .st,
+html[data-theme="dark"] .sheet-hero .art .s0, html[data-theme="dark"] .sheet-hero .art .st { stroke: #13120f; }
+html[data-theme="dark"] .card .art .f0, html[data-theme="dark"] .sheet-hero .art .f0 { fill: #13120f; }
+html[data-theme="dark"] .card .art .s1, html[data-theme="dark"] .sheet-hero .art .s1 { stroke: #fbf5e9; }
+html[data-theme="dark"] .card .art .f1, html[data-theme="dark"] .sheet-hero .art .f1 { fill: #fbf5e9; }
+html[data-theme="dark"] .card .art .sm, html[data-theme="dark"] .sheet-hero .art .sm { stroke: rgba(19, 18, 15, .45); }
+html[data-theme="dark"] .card .art .fm, html[data-theme="dark"] .sheet-hero .art .fm { fill: rgba(19, 18, 15, .4); }
+html[data-theme="dark"] .card .art .ft, html[data-theme="dark"] .sheet-hero .art .ft { fill: #fbf5e9; stroke: #13120f; }
+html[data-theme="dark"] .card .art rect.s0, html[data-theme="dark"] .sheet-hero .art rect.s0 { fill: #fbf5e9; }
+html[data-theme="dark"] .card .art rect.s1, html[data-theme="dark"] .sheet-hero .art rect.s1 { fill: #13120f; stroke: #13120f; }
+html[data-theme="dark"] .card .art text.f0, html[data-theme="dark"] .card .art text.fc,
+html[data-theme="dark"] .sheet-hero .art text.f0, html[data-theme="dark"] .sheet-hero .art text.fc { fill: #13120f; }
+html[data-theme="dark"] .card .art text.f1, html[data-theme="dark"] .sheet-hero .art text.f1 { fill: #fbf5e9; }
+html[data-theme="dark"] .card .new { background: var(--ink); color: var(--paper); }
+html[data-theme="dark"] .tag { background: var(--paper-3); }
+html[data-theme="dark"] .tag.solo { background: transparent; }
+/* переключатели и сегменты — акцентный жёлтый для выбранного */
+html[data-theme="dark"] .chip.on, html[data-theme="dark"] .seg button.on, html[data-theme="dark"] .theme-switch button.on { background: var(--yellow); color: #13120f; }
+html[data-theme="dark"] .btn.primary, html[data-theme="dark"] .mode-btn.primary { background: var(--yellow); color: #13120f; }
+html[data-theme="dark"] .mode-btn.primary .mi { background: #13120f; color: var(--yellow); }
+html[data-theme="dark"] .mode-btn.primary small { opacity: .7; }
+html[data-theme="dark"] .link-go { color: var(--yellow); }
+html[data-theme="dark"] .pl.turn::after { background: var(--yellow); color: #13120f; }
+html[data-theme="dark"] .toast { background: var(--yellow); color: #13120f; box-shadow: 3px 3px 0 var(--shade); }
+html[data-theme="dark"] .sheet-backdrop { background: rgba(0, 0, 0, .6); }
+/* доски */
+html[data-theme="dark"] .reversi { background: #1f5a40; }
+html[data-theme="dark"] .reversi .cell { border-color: rgba(0, 0, 0, .35); }
+html[data-theme="dark"] .hint-dot { background: #fbf5e9; opacity: .35; }
+html[data-theme="dark"] .checkers .cell.light { background: #d8bd8e; }
+html[data-theme="dark"] .checkers .cell.dark { background: #8a5a37; }
+html[data-theme="dark"] .checkers .cell.lastmv { background: #c98d34; }
+html[data-theme="dark"] .checkers .disc { border-color: #13120f; }
+html[data-theme="dark"] .reversi .disc { border-color: #13120f; }
+html[data-theme="dark"] .c4 .cell .hole { background: var(--paper); border-color: #13120f; }
+html[data-theme="dark"] .c4 { border-color: var(--line); }
+html[data-theme="dark"] .ttt .cell.last { background: color-mix(in srgb, var(--yellow) 14%, transparent); }
+html[data-theme="dark"] .ttt .cell.win { background: color-mix(in srgb, var(--yellow) 35%, transparent); }
+html[data-theme="dark"] .sea .cell { background: color-mix(in srgb, var(--blue) 10%, transparent); }
+html[data-theme="dark"] .wb .cell.DW { background: #7a3a30; }
+html[data-theme="dark"] .wb .cell.DL { background: #34437e; }
+html[data-theme="dark"] .wb .cell.star { background: var(--yellow); }
+html[data-theme="dark"] .wb .cell.star::before { color: #13120f; }
+html[data-theme="dark"] .rack { background: var(--paper-3); }
+html[data-theme="dark"] .key.yes { color: #13120f; }
+html[data-theme="dark"] .hang-word span.open { color: var(--yellow); }
 
 @media (min-width: 640px) {
   .games { grid-template-columns: repeat(3, 1fr); }
