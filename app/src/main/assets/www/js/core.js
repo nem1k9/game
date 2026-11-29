@@ -562,7 +562,8 @@ const Connect = {
   },
   onFound(d) {
     if (this.mode !== 'scan' || this.found[d.address]) return;
-    if (!d.name) return; // безымянные устройства — это обычно не телефоны
+    if (!d.name && !d.phone) return; // безымянные устройства — обычно не телефоны (но телефон без имени покажем)
+    if (!d.name) d.name = 'Телефон';
     this.found[d.address] = d;
     const list = $('#devFound');
     if (list.querySelector('.dev-empty')) list.innerHTML = '';

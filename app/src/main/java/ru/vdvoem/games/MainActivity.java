@@ -94,7 +94,8 @@ public class MainActivity extends Activity {
     @Override
     @SuppressWarnings("deprecation")
     public void onBackPressed() {
-        web.evaluateJavascript("window.App ? App.back() : false", value -> {
+        // App объявлен через const — это не свойство window, поэтому проверяем через typeof
+        web.evaluateJavascript("(typeof App !== 'undefined') ? App.back() : false", value -> {
             if (!"true".equals(value)) {
                 MainActivity.super.onBackPressed();
             }
